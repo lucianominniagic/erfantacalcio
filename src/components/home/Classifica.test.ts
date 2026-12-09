@@ -26,7 +26,9 @@ interface Row {
   squadra: string
   foto: string | null
   punti: number
-  giocate: number
+  vinte: number
+  pareggi: number
+  perse: number
   golFatti: number
   golSubiti: number
   fantapunti: number
@@ -47,7 +49,9 @@ beforeEach(() => {
       squadra: 'Prima',
       foto: null,
       punti: 7,
-      giocate: 6,
+      vinte: 2,
+      pareggi: 1,
+      perse: 3,
       golFatti: 10,
       golSubiti: 11,
       fantapunti: 439.75,
@@ -57,7 +61,9 @@ beforeEach(() => {
       squadra: 'Seconda',
       foto: null,
       punti: 7,
-      giocate: 6,
+      vinte: 1,
+      pareggi: 4,
+      perse: 1,
       golFatti: 7,
       golSubiti: 7,
       fantapunti: 416.25,
@@ -78,8 +84,8 @@ function render(gruppo: string | null = null) {
   )
 }
 
-describe('Classifica original compact table', () => {
-  it('keeps API ordering and all original columns with narrow mobile widths', () => {
+describe('Classifica compact table', () => {
+  it('keeps API ordering and shows results instead of played matches on mobile', () => {
     const html = render()
     const props = vi.mocked(DataGrid).mock.calls.at(-1)?.[0]
     expect(props?.rows).toEqual(state.data)
@@ -89,7 +95,9 @@ describe('Classifica original compact table', () => {
       'punti',
       'golFatti',
       'golSubiti',
-      'giocate',
+      'vinte',
+      'pareggi',
+      'perse',
       'fantapunti',
     ])
     expect(props?.columns.map((column) => column.headerName)).toEqual([
@@ -97,11 +105,13 @@ describe('Classifica original compact table', () => {
       'P.',
       'Gol+',
       'Gol-',
-      'G.',
+      'V',
+      'N',
+      'P',
       'FP.',
     ])
     expect(props?.columns.map((column) => column.minWidth)).toEqual([
-      0, 24, 30, 30, 24, 58,
+      0, 24, 30, 30, 24, 24, 24, 58,
     ])
     expect(props?.autoHeight).toBe(true)
     expect(props?.disableColumnSorting).toBe(true)
@@ -124,7 +134,9 @@ describe('Classifica original compact table', () => {
       'Punti',
       'Gol+',
       'Gol-',
-      'Giocate',
+      'V',
+      'N',
+      'P',
       'Fantapunti',
     ])
   })
