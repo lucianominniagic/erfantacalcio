@@ -379,7 +379,6 @@ describe('caricaVoti', () => {
         [{
           id_pf: 42,
           nome: 'MARCO VERDI',
-          nomeFantaGazzetta: null,
           ruolo: 'C',
         }],
       )

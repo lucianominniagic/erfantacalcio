@@ -40,7 +40,6 @@ export async function getFormazioni(idPartita: number) {
           idGiocatore: true,
           ruolo: true,
           nome: true,
-          nomeFantaGazzetta: true,
           id_pf: true,
           Trasferimenti: {
             idTrasferimento: true,

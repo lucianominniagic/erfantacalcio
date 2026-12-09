@@ -1752,23 +1752,12 @@
                   },
                   "nome": {
                     "type": "string"
-                  },
-                  "nomeFantagazzetta": {
-                    "anyOf": [
-                      {
-                        "type": "string"
-                      },
-                      {
-                        "type": "null"
-                      }
-                    ]
                   }
                 },
                 "required": [
                   "idGiocatore",
                   "ruolo",
-                  "nome",
-                  "nomeFantagazzetta"
+                  "nome"
                 ]
               }
             }

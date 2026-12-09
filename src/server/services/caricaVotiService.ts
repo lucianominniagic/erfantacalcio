@@ -198,7 +198,6 @@ async function createGiocatori(
     giocatori.map((g) => ({
       id_pf: g.id_pf,
       nome: g.nome,
-      nomeFantaGazzetta: null,
       ruolo: g.ruolo,
     })),
   )

@@ -20,9 +20,12 @@ describe('giocatoreSchema', () => {
     expect(() => giocatoreSchema.parse({ ...valid, nome: 'AB' })).toThrow()
   })
 
-  it('accepts nomeFantagazzetta as null', () => {
-    const result = giocatoreSchema.parse({ ...valid, nomeFantagazzetta: null })
-    expect(result.nomeFantagazzetta).toBeNull()
+  it('strips the removed nomeFantagazzetta field', () => {
+    const result = giocatoreSchema.parse({
+      ...valid,
+      nomeFantagazzetta: 'nome precedente',
+    })
+    expect(result).not.toHaveProperty('nomeFantagazzetta')
   })
 
   it('rejects missing idGiocatore', () => {

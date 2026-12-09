@@ -18,7 +18,7 @@ export async function getRosaDisponibile(idSquadra: number) {
     select: {
       idGiocatore: true,
       costo: true,
-      Giocatore: { nome: true, nomeFantaGazzetta: true, ruolo: true },
+      Giocatore: { nome: true, ruolo: true },
       SquadraSerieA: { nome: true, maglia: true },
     },
     relations: {
@@ -50,7 +50,6 @@ export async function getRosaDisponibile(idSquadra: number) {
   return query.map<GiocatoreType>((giocatore) => ({
     idGiocatore: giocatore.idGiocatore,
     nome: giocatore.Giocatore.nome,
-    nomeFantagazzetta: giocatore.Giocatore.nomeFantaGazzetta,
     ruolo: giocatore.Giocatore.ruolo,
     ruoloEsteso: getRuoloEsteso(giocatore.Giocatore.ruolo),
     costo: giocatore.costo,
@@ -67,7 +66,6 @@ export async function getGiocatoriVenduti(idSquadra: number) {
       costo: true,
       Giocatore: {
         nome: true,
-        nomeFantaGazzetta: true,
         ruolo: true,
       },
       SquadraSerieA: {
@@ -94,7 +92,6 @@ export async function getGiocatoriVenduti(idSquadra: number) {
   return query.map<GiocatoreType>((giocatore) => ({
     idGiocatore: giocatore.idGiocatore,
     nome: giocatore.Giocatore.nome,
-    nomeFantagazzetta: giocatore.Giocatore.nomeFantaGazzetta,
     ruolo: giocatore.Giocatore.ruolo,
     ruoloEsteso: getRuoloEsteso(giocatore.Giocatore.ruolo),
     costo: giocatore.costo,

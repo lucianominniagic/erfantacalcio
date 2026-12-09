@@ -3,7 +3,6 @@ import { z } from 'zod'
 export const giocatoreSchema = z.object({
   idGiocatore: z.number(),
   nome: z.string().min(3),
-  nomeFantagazzetta: z.string().nullable().optional(),
   ruolo: z.string(),
   id_pf: z.number().int().positive().nullable().optional(),
 })

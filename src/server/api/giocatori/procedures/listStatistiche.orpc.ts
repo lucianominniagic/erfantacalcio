@@ -31,7 +31,6 @@ export const listStatisticheORPCProcedure = publicProcedure
           giocate: true,
           ruolo: true,
           nome: true,
-          nomefantagazzetta: true,
           idgiocatore: true,
           maglia: true,
           squadraSerieA: true,

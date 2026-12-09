@@ -69,13 +69,6 @@ export class StatsA extends BaseEntity {
   @Column('character varying', { name: 'nome', length: 50 })
   nome!: string
 
-  @Column('character varying', {
-    name: 'nomefantagazzetta',
-    nullable: true,
-    length: 500,
-  })
-  nomefantagazzetta?: string | null
-
   @Column('integer', { name: 'idgiocatore' })
   idgiocatore!: number
 

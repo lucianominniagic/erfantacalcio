@@ -244,7 +244,7 @@ Formazione  (= lineup per una partita)
   └── Partita          → Partita
 
 Giocatore  (= giocatore reale Serie A)
-  ├── idGiocatore, ruolo, nome, nomeFantaGazzetta, id_pf
+  ├── idGiocatore, ruolo, nome, id_pf
   ├── Voti[]           → Voto
   └── Trasferimenti[]  → Trasferimento
 

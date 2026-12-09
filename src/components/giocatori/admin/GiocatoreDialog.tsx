@@ -7,17 +7,14 @@ import {
   DialogContent,
   DialogTitle,
   FormControl,
-  IconButton,
   InputLabel,
   MenuItem,
   Select,
   type SelectChangeEvent,
   Stack,
   TextField,
-  Tooltip,
   Typography,
 } from '@mui/material'
-import SearchIcon from '@mui/icons-material/Search'
 import { type GiocatoreType } from '~/types/giocatori'
 import { ruoliList, getRuoloEsteso } from '~/utils/formazione'
 
@@ -107,39 +104,6 @@ export default function GiocatoreDialog({
               ))}
             </Select>
           </FormControl>
-
-          <Stack direction="row" spacing={1} alignItems="center">
-            <TextField
-              size="small"
-              fullWidth
-              label="Nome Fantagazzetta"
-              name="nomeFantagazzetta"
-              value={giocatore.nomeFantagazzetta ?? ''}
-              onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
-                onInputChange(e, 'anagrafica')
-              }
-            />
-            <Tooltip title="Cerca su Google">
-              <span>
-                <IconButton
-                  size="small"
-                  disabled={!giocatore.nomeFantagazzetta}
-                  onClick={() => {
-                    const query = encodeURIComponent(
-                      `${giocatore.nomeFantagazzetta ?? ''} fantacalcio`,
-                    )
-                    window.open(
-                      `https://www.google.com/search?q=${query}`,
-                      '_blank',
-                      'noopener,noreferrer',
-                    )
-                  }}
-                >
-                  <SearchIcon fontSize="small" />
-                </IconButton>
-              </span>
-            </Tooltip>
-          </Stack>
 
           <TextField
             size="small"

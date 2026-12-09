@@ -50,7 +50,6 @@ export const showFormazioneORPCProcedure = protectedProcedure
           return {
             idGiocatore: r.idGiocatore,
             nome: r.nome,
-            nomeFantagazzetta: r.nomeFantagazzetta,
             ruolo: r.ruolo,
             ruoloEsteso: r.ruoloEsteso,
             costo: r.costo,

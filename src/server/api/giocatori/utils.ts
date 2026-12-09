@@ -19,7 +19,6 @@ export interface StatsPlayerRaw {
   maglia: string
   ruolo: string
   nome: string
-  nomefantagazzetta?: string | null
   media?: string | null
   mediabonus?: string | null
   golfatti?: string | null

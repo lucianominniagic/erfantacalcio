@@ -14,7 +14,6 @@ export interface SquadraType {
 export interface GiocatoreType {
   idGiocatore: number
   nome: string
-  nomeFantagazzetta: string | null
   ruolo: string
   ruoloEsteso: string
   costo: number

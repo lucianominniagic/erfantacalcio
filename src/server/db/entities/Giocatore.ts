@@ -21,14 +21,6 @@ export class Giocatore extends BaseEntity {
   @Column({ name: 'nome', type: 'varchar', length: 50, unique: true })
   nome!: string
 
-  @Column({
-    name: 'nome_fanta_gazzetta',
-    type: 'varchar',
-    length: 500,
-    nullable: true,
-  })
-  nomeFantaGazzetta!: string | null
-
   @Column({ name: 'id_pf', type: 'int', nullable: true })
   id_pf!: number | null
 

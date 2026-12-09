@@ -17,7 +17,6 @@ import { parseDateTimeLocal } from '~/utils/dateUtils'
 const defaultGiocatore: GiocatoreType = {
   idGiocatore: 0,
   nome: '',
-  nomeFantagazzetta: '',
   ruolo: 'P',
   id_pf: null,
 }
@@ -264,7 +263,6 @@ export function useGiocatoriAdmin() {
         const idGiocatore = await giocatoreUpsert.mutateAsync({
           idGiocatore: giocatore.idGiocatore,
           nome: giocatore.nome,
-          nomeFantagazzetta: giocatore.nomeFantagazzetta,
           ruolo: giocatore.ruolo,
           id_pf: giocatore.id_pf,
         })

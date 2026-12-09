@@ -12,7 +12,7 @@ export const showStatisticaORPCProcedure = publicProcedure
     const idGiocatore = +input.idGiocatore
     try {
       const giocatore = await Giocatori.findOne({
-        select: { ruolo: true, nome: true, nomeFantaGazzetta: true },
+        select: { ruolo: true, nome: true },
         where: { idGiocatore: idGiocatore },
       })
 
@@ -64,7 +64,6 @@ export const showStatisticaORPCProcedure = publicProcedure
         return {
           ruolo: giocatore.ruolo,
           nome: giocatore.nome,
-          nomeFantagazzetta: giocatore.nomeFantaGazzetta,
           media: result._avg.voto?.toFixed(2),
           gol:
             giocatore.ruolo === 'P'
