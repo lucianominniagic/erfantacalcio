@@ -95,7 +95,7 @@ export default function Classifica({
     {
       field: 'golFatti',
       type: 'number',
-      headerName: 'Gol+',
+      headerName: '+',
       description: 'Gol fatti',
       flex: 1,
       minWidth: 30,
@@ -103,7 +103,7 @@ export default function Classifica({
     {
       field: 'golSubiti',
       type: 'number',
-      headerName: 'Gol-',
+      headerName: '-',
       description: 'Gol subiti',
       flex: 1,
       minWidth: 30,
