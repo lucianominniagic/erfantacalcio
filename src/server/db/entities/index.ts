@@ -16,6 +16,8 @@ export { SerieA } from './SerieA'
 export { Partita as Partite } from './Partita'
 export { Migrations } from './Migration'
 export { Voto as Voti } from './Voto'
+export { ProbabileFormazione as ProbabiliFormazioni } from './ProbabileFormazione'
+export { ProbabileFormazioneGiocatore as ProbabiliFormazioniGiocatori } from './ProbabileFormazioneGiocatore'
 export {
   SessioneMercato,
   SessioneMercato as SessioniMercato,

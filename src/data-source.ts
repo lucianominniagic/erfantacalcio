@@ -33,6 +33,8 @@ export const AppDataSource = new DataSource({
     Entities.SerieA,
     Entities.Partite,
     Entities.Voti,
+    Entities.ProbabiliFormazioni,
+    Entities.ProbabiliFormazioniGiocatori,
     Entities.SessioniMercato,
     Entities.ProposteMercato,
   ],

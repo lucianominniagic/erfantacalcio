@@ -1,7 +1,7 @@
 import { z } from 'zod'
 import { publicProcedure } from '~/server/orpc'
 import { getGiocatoriVenduti, getRosaDisponibile } from '~/server/api/squadre/services/rosaService'
-import { Voti } from '~/server/db/entities'
+import { ProbabiliFormazioniGiocatori, Voti } from '~/server/db/entities'
 import { In, MoreThan } from 'typeorm'
 
 type FormaData = { media: number | null; giocate: number }
@@ -13,13 +13,15 @@ export const getRosaORPCProcedure = publicProcedure
       idSquadra: z.number(),
       includeVenduti: z.boolean(),
       includeForma: z.boolean().optional(),
+      giornataSerieA: z.number().optional(),
     }),
   )
   .handler(async ({ input }) => {
-    const { idSquadra, include, includeForma } = {
+    const { idSquadra, include, includeForma, giornataSerieA } = {
       idSquadra: input.idSquadra,
       include: input.includeVenduti,
       includeForma: input.includeForma ?? false,
+      giornataSerieA: input.giornataSerieA,
     }
     try {
       const rosaDisponibile = await getRosaDisponibile(idSquadra)
@@ -46,6 +48,24 @@ export const getRosaORPCProcedure = publicProcedure
         }
       }
 
+      const probabilita = new Map<number, number>()
+      if (includeForma && giornataSerieA !== undefined && giocatori.length > 0) {
+        // Se ci sono più rilevazioni per la stessa giornata vale la più recente
+        const righe = await ProbabiliFormazioniGiocatori.find({
+          where: {
+            idGiocatore: In(giocatori.map((g) => g.idGiocatore)),
+            ProbabileFormazione: { giornataSerieA },
+          },
+          relations: { ProbabileFormazione: true },
+          order: { ProbabileFormazione: { fetchedAt: 'DESC' } },
+        })
+        for (const r of righe) {
+          if (r.idGiocatore !== null && !probabilita.has(r.idGiocatore)) {
+            probabilita.set(r.idGiocatore, r.probabilita)
+          }
+        }
+      }
+
       return giocatori.map((g) => {
         const forma: FormaData | undefined = includeForma
           ? (() => {
@@ -58,7 +78,7 @@ export const getRosaORPCProcedure = publicProcedure
               return { media, giocate }
             })()
           : undefined
-        return { ...g, forma }
+        return { ...g, forma, probabilita: probabilita.get(g.idGiocatore) ?? null }
       })
     } catch (error) {
       console.error('Si è verificato un errore', error)
