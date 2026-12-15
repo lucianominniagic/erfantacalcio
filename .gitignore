@@ -45,6 +45,7 @@ yarn-error.log*
 
 # backup_db
 /backup_db
+/output_sql_formazioni/
 public/voti/
 .env.prod
 

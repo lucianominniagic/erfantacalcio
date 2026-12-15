@@ -67,8 +67,13 @@ function Formazione() {
 
   const formaQuery = useQuery(
     orpc.squadre.getRosa.queryOptions({
-      input: { idSquadra, includeVenduti: false, includeForma: true },
-      enabled: idSquadra > 0,
+      input: {
+        idSquadra,
+        includeVenduti: false,
+        includeForma: true,
+        giornataSerieA: giornate[0]?.giornataSerieA,
+      },
+      enabled: idSquadra > 0 && giornate.length > 0,
       refetchOnWindowFocus: false,
       refetchOnReconnect: false,
     }),
@@ -77,6 +82,14 @@ function Formazione() {
   const formaMap = React.useMemo(() => {
     const map = new Map<number, { media: number | null; giocate: number }>()
     formaQuery.data?.forEach((f) => { if (f.forma) map.set(f.idGiocatore, f.forma) })
+    return map
+  }, [formaQuery.data])
+
+  const probabilitaMap = React.useMemo(() => {
+    const map = new Map<number, number>()
+    formaQuery.data?.forEach((f) => {
+      if (f.probabilita !== null) map.set(f.idGiocatore, f.probabilita)
+    })
     return map
   }, [formaQuery.data])
 
@@ -90,6 +103,7 @@ function Formazione() {
     setIdGiocatoreStat,
     setOpenModalCalendario,
     formaMap,
+    probabilitaMap,
   }
 
   const modalWidth = isDesktop ? '1266px' : '98%'

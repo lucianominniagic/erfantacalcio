@@ -40,7 +40,15 @@ interface Props {
   setIdGiocatoreStat: (id: number) => void
   setOpenModalCalendario: (open: boolean) => void
   formaMap: Map<number, FormaData>
+  probabilitaMap: Map<number, number>
 }
+
+const getProbabilitaColors = (value: number) =>
+  value >= 70
+    ? { bg: '#2ecc71', fg: '#fff' }
+    : value >= 50
+      ? { bg: '#f4d03f', fg: '#222' }
+      : { bg: '#e57373', fg: '#fff' }
 
 export function FormazioneRosaSection({
   roles,
@@ -54,6 +62,7 @@ export function FormazioneRosaSection({
   setIdGiocatoreStat,
   setOpenModalCalendario,
   formaMap,
+  probabilitaMap,
 }: Props) {
   const mergedPlayers = [
     ...rosa
@@ -155,6 +164,28 @@ export function FormazioneRosaSection({
                           }}
                         >
                           <Typography noWrap>{getShortName(player.nome)}</Typography>
+                          {probabilitaMap.has(player.idGiocatore) &&
+                            (() => {
+                              const value = probabilitaMap.get(player.idGiocatore)!
+                              const { bg, fg } = getProbabilitaColors(value)
+                              return (
+                                <Box
+                                  component="span"
+                                  sx={{
+                                    bgcolor: bg,
+                                    color: fg,
+                                    borderRadius: 1,
+                                    px: 0.75,
+                                    fontSize: '0.75rem',
+                                    fontWeight: 700,
+                                    lineHeight: '18px',
+                                    flexShrink: 0,
+                                  }}
+                                >
+                                  {value}%
+                                </Box>
+                              )
+                            })()}
                         </Box>
                       }
                       secondary={`(${player.nomeSquadraSerieA
