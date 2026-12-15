@@ -45,7 +45,7 @@ interface Props {
 
 const getProbabilitaColors = (value: number) =>
   value >= 70
-    ? { bg: '#2ecc71', fg: '#fff' }
+    ? { bg: '#2ecc71', fg: '#0b2a16' }
     : value >= 50
       ? { bg: '#f4d03f', fg: '#222' }
       : { bg: '#e57373', fg: '#fff' }
