@@ -93,6 +93,14 @@ function Formazione() {
     return map
   }, [formaQuery.data])
 
+  const indisponibilitaMap = React.useMemo(() => {
+    const map = new Map<number, 'squalificato' | 'infortunato'>()
+    formaQuery.data?.forEach((f) => {
+      if (f.indisponibilita) map.set(f.idGiocatore, f.indisponibilita)
+    })
+    return map
+  }, [formaQuery.data])
+
   const rosaProps = {
     rosa,
     campo,
@@ -104,6 +112,7 @@ function Formazione() {
     setOpenModalCalendario,
     formaMap,
     probabilitaMap,
+    indisponibilitaMap,
   }
 
   const modalWidth = isDesktop ? '1266px' : '98%'

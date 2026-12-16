@@ -3,6 +3,8 @@ import {
   BatteryCharging20,
   BatteryCharging60,
   BatteryChargingFull,
+  GppBad,
+  MedicalServices,
   SportsSoccer
 } from '@mui/icons-material'
 import {
@@ -41,6 +43,7 @@ interface Props {
   setOpenModalCalendario: (open: boolean) => void
   formaMap: Map<number, FormaData>
   probabilitaMap: Map<number, number>
+  indisponibilitaMap: Map<number, 'squalificato' | 'infortunato'>
 }
 
 const getProbabilitaColors = (value: number) =>
@@ -63,6 +66,7 @@ export function FormazioneRosaSection({
   setOpenModalCalendario,
   formaMap,
   probabilitaMap,
+  indisponibilitaMap,
 }: Props) {
   const mergedPlayers = [
     ...rosa
@@ -164,7 +168,22 @@ export function FormazioneRosaSection({
                           }}
                         >
                           <Typography noWrap>{getShortName(player.nome)}</Typography>
-                          {probabilitaMap.has(player.idGiocatore) &&
+                          {indisponibilitaMap.has(player.idGiocatore) ? (
+                            indisponibilitaMap.get(player.idGiocatore) === 'squalificato' ? (
+                              <Tooltip title="Squalificato">
+                                <GppBad color="error" fontSize="small" sx={{ flexShrink: 0 }} />
+                              </Tooltip>
+                            ) : (
+                              <Tooltip title="Infortunato">
+                                <MedicalServices
+                                  color="warning"
+                                  fontSize="small"
+                                  sx={{ flexShrink: 0 }}
+                                />
+                              </Tooltip>
+                            )
+                          ) : (
+                            probabilitaMap.has(player.idGiocatore) &&
                             (() => {
                               const value = probabilitaMap.get(player.idGiocatore)!
                               const { bg, fg } = getProbabilitaColors(value)
@@ -185,7 +204,8 @@ export function FormazioneRosaSection({
                                   {value}%
                                 </Box>
                               )
-                            })()}
+                            })()
+                          )}
                         </Box>
                       }
                       secondary={`(${player.nomeSquadraSerieA

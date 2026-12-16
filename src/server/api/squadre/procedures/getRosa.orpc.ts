@@ -49,6 +49,7 @@ export const getRosaORPCProcedure = publicProcedure
       }
 
       const probabilita = new Map<number, number>()
+      const indisponibilita = new Map<number, 'squalificato' | 'infortunato'>()
       if (includeForma && giornataSerieA !== undefined && giocatori.length > 0) {
         // Se ci sono più rilevazioni per la stessa giornata vale la più recente
         const righe = await ProbabiliFormazioniGiocatori.find({
@@ -62,6 +63,9 @@ export const getRosaORPCProcedure = publicProcedure
         for (const r of righe) {
           if (r.idGiocatore !== null && !probabilita.has(r.idGiocatore)) {
             probabilita.set(r.idGiocatore, r.probabilita)
+            if (r.stato === 'squalificato' || r.stato === 'infortunato') {
+              indisponibilita.set(r.idGiocatore, r.stato)
+            }
           }
         }
       }
@@ -78,7 +82,12 @@ export const getRosaORPCProcedure = publicProcedure
               return { media, giocate }
             })()
           : undefined
-        return { ...g, forma, probabilita: probabilita.get(g.idGiocatore) ?? null }
+        return {
+          ...g,
+          forma,
+          probabilita: probabilita.get(g.idGiocatore) ?? null,
+          indisponibilita: indisponibilita.get(g.idGiocatore) ?? null,
+        }
       })
     } catch (error) {
       console.error('Si è verificato un errore', error)
