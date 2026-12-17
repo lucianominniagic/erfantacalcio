@@ -44,6 +44,7 @@ import { listSquadreORPCProcedure } from '~/server/api/squadre/procedures/list.o
 import { getSquadraORPCProcedure } from '~/server/api/squadre/procedures/get.orpc'
 import { getMagliaORPCProcedure } from '~/server/api/squadre/procedures/getMaglia.orpc'
 import { getRosaORPCProcedure } from '~/server/api/squadre/procedures/getRosa.orpc'
+import { getProbabiliFormazioniAggiornamentoORPCProcedure } from '~/server/api/squadre/procedures/getProbabiliFormazioniAggiornamento.orpc'
 import { updateSquadraORPCProcedure } from '~/server/api/squadre/procedures/update.orpc'
 import { updateMagliaORPCProcedure } from '~/server/api/squadre/procedures/updateMaglia.orpc'
 // trasferimenti
@@ -165,6 +166,7 @@ export const orpcRouter = {
     get: getSquadraORPCProcedure,
     getMaglia: getMagliaORPCProcedure,
     getRosa: getRosaORPCProcedure,
+    probabiliFormazioniAggiornamento: getProbabiliFormazioniAggiornamentoORPCProcedure,
     update: updateSquadraORPCProcedure,
     updateMaglia: updateMagliaORPCProcedure,
   },

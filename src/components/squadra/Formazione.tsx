@@ -85,6 +85,21 @@ function Formazione() {
     return map
   }, [formaQuery.data])
 
+  const aggiornamentoQuery = useQuery(
+    orpc.squadre.probabiliFormazioniAggiornamento.queryOptions({
+      input: { giornataSerieA: giornate[0]?.giornataSerieA ?? 0 },
+      enabled: giornate.length > 0,
+      refetchOnWindowFocus: false,
+      refetchOnReconnect: false,
+    }),
+  )
+  const ultimoAggiornamento = aggiornamentoQuery.data?.fetchedAt
+    ? new Date(aggiornamentoQuery.data.fetchedAt).toLocaleString('it-IT', {
+        dateStyle: 'short',
+        timeStyle: 'short',
+      })
+    : null
+
   const probabilitaMap = React.useMemo(() => {
     const map = new Map<number, number>()
     formaQuery.data?.forEach((f) => {
@@ -253,6 +268,15 @@ function Formazione() {
                 <FormazioneRosaSection {...rosaProps} roles={['C']} title="Centrocampisti" />
                 <FormazioneRosaSection {...rosaProps} roles={['A']} title="Attaccanti" />
               </Grid>
+              {ultimoAggiornamento && (
+                <Typography
+                  variant="caption"
+                  color="text.secondary"
+                  sx={{ display: 'block', textAlign: 'right', mt: 1 }}
+                >
+                  Ultimo aggiornamento: {ultimoAggiornamento}
+                </Typography>
+              )}
               <Snackbar
                 anchorOrigin={{ vertical: 'top', horizontal: 'center' }}
                 sx={{ height: '30%' }}
