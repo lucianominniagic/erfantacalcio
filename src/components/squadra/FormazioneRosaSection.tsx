@@ -7,6 +7,7 @@ import {
   MedicalServices,
   SportsSoccer
 } from '@mui/icons-material'
+import Image from 'next/image'
 import {
   Badge,
   Box,
@@ -23,6 +24,7 @@ import { type z } from 'zod'
 import { type giornataSchema } from '~/schemas/calendario'
 import { type GiocatoreFormazioneType } from '~/types/squadre'
 import { getShortName } from '~/utils/giocatori'
+import { magliaRichiedeSfondoBianco } from '~/utils/maglia'
 import { getMatch } from './utils'
 
 interface FormaData {
@@ -167,6 +169,21 @@ export function FormazioneRosaSection({
                             minWidth: 0,
                           }}
                         >
+                          <Image
+                            src={`/images/maglie/${player.magliaSquadraSerieA ?? 'NoSerieA.gif'}`}
+                            alt={`Maglia ${player.nomeSquadraSerieA ?? 'squadra'}`}
+                            width={24}
+                            height={21}
+                            style={{
+                              flexShrink: 0,
+                              objectFit: 'contain',
+                              backgroundColor: magliaRichiedeSfondoBianco(
+                                player.magliaSquadraSerieA,
+                              )
+                                ? '#fff'
+                                : undefined,
+                            }}
+                          />
                           <Typography noWrap>{getShortName(player.nome)}</Typography>
                           {indisponibilitaMap.has(player.idGiocatore) ? (
                             indisponibilitaMap.get(player.idGiocatore) === 'squalificato' ? (
